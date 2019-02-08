@@ -84,4 +84,4 @@ Only one element variant SHALL be selected when "=" is used.
 
 Later one SHALL have higher precedence.
 
-For example above, lo will prevail if both hr and lo is defined. 
+For example above, lo will prevail if both hr and lo is selected. 
