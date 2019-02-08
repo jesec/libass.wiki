@@ -131,5 +131,7 @@ Dialogue: Layer, Start, End, Style, Name, MarginL, MarginR, MarginV, Effect, Emp
 DialogueTextVariant: Variant, Text (Replace Text (Empty) of above event with real Text)
 ```
 RFC: Probably change syntax of DialogueVariant (Variant, ...) to (Mode, Variant, ...)?
+```
 Mode 0 = Replace
 Mode 1 = Add
+```
