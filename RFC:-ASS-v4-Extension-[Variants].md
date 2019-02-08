@@ -36,18 +36,18 @@ Variant: Item names,"Godrobe", "Omnisilk",lo/it,on
 As seen here, `<code>` may use path-style syntax. There are no limits on the length of variant codes, but keeping them short is likely convenient for content authors. Sub-variants must have a parent. Players should organize sub-variants into a tree-like menu. Using codes consistently allows the user to set defaults in their player. In this example, if the user has their player configured to disable "General localization" (`lo`), then when the file is loaded, Mahjong terms (`lo/mj`) will be disabled, but Item names (`lo/it`) will be enabled unless the user also has a `lo/it` preference set. These options must be adjustable both globally in the player configuration, and during playback per-file.
 # Replacement syntax
 # Style syntax
-Whole style replacement:
+## Whole style replacement:
 ```
 StyleVariant: Variant, Name, Fontname, Fontsize, PrimaryColour, SecondaryColour, OutlineColour, BackColour, Bold, Italic, Underline, StrikeOut, ScaleX, ScaleY, Spacing, Angle, BorderStyle, Outline, Shadow, Alignment, MarginL, MarginR, MarginV, Encoding
 ```
 Parser should discard default Style and use StyleVariant for style <Name> if Variant specified in StyleVariant is selected.
 
-<Fontname, Fontsize, ...> only:
+## <Fontname, Fontsize, ...> only:
 ```
 StyleFontnameVariant: Variant, Name, Fontname
 StyleFontsizeVariant: Variant, Name, Fontsize
 ```
-Parser should use Name to match and replace elements accordingly.
+Parser should use Name to match Style and replace elements in that Style if Variant specified is selected.
 
 # Event syntax
 Each variant SHALL only have either whole event or <...>-only replacements for an event.
