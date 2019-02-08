@@ -1,0 +1,82 @@
+This feature allows authors to provide multiple versions of their subtitles within a single track, letting the user choose which format to use. Common uses include dis/enabling honorifics, localized names, puns, and in-universe terms, and TL notes. This feature also allows authors to use alternative styles (StyleVariant) or do whole file text replacements (Replacements) or whole event replacement (DialogueVariant) for different variants.
+
+This feature may be enabled in a limited fashion in a backward compatible way by inserting:
+```
+[V4+ Extensions]
+ExtensionVariants: 1
+```
+or enabled in full in a non-backward-compatible way by starting with:
+```
+[Script Info 4.1]
+```
+
+ASS parsers usually ignore unknown tags so it is backward compatible as long as we don't touch existing tags.
+
+# Standard variant types
+- Honorifics (`hr`)
+- General localization (`lo`)
+- TL notes (`nt`)
+- Light typesetting (`lt`)
+
+Using these types is not required, but it allows users to more easily set presets in their player configuration, and the standard is expected to expand over time.
+# Headers
+Format:
+```
+[Variants]
+Variant: <title>,<description>,<code>,<default>
+```
+Example:
+```
+[Variants]
+Variant: Honorifics,"-kun"\, "-chan"\, etc…,hr,off
+Variant: Localization,Generally localizing terms,lo,on
+Variant: Mahjong terms,"Suji", "Dora", etc…,lo/mj,default
+Variant: Item names,"Godrobe", "Omnisilk",lo/it,on
+```
+As seen here, `<code>` may use path-style syntax. There are no limits on the length of variant codes, but keeping them short is likely convenient for content authors. Sub-variants must have a parent. Players should organize sub-variants into a tree-like menu. Using codes consistently allows the user to set defaults in their player. In this example, if the user has their player configured to disable "General localization" (`lo`), then when the file is loaded, Mahjong terms (`lo/mj`) will be disabled, but Item names (`lo/it`) will be enabled unless the user also has a `lo/it` preference set. These options must be adjustable both globally in the player configuration, and during playback per-file.
+# Replacement syntax
+# Style syntax
+Whole style replacement:
+```
+StyleVariant: Variant, Name, Fontname, Fontsize, PrimaryColour, SecondaryColour, OutlineColour, BackColour, Bold, Italic, Underline, StrikeOut, ScaleX, ScaleY, Spacing, Angle, BorderStyle, Outline, Shadow, Alignment, MarginL, MarginR, MarginV, Encoding
+```
+Parser should discard default Style and use StyleVariant for style <Name> if Variant specified in StyleVariant is selected.
+
+<Fontname, Fontsize, ...> only:
+```
+StyleFontnameVariant: Variant, Name, Fontname
+StyleFontsizeVariant: Variant, Name, Fontsize
+```
+Parser should use Name to match and replace elements accordingly.
+
+# Event syntax
+Each variant SHALL only have either whole event or <...>-only replacements for an event.
+Each variant SHALL only have one same type <...>-only replacement for an event.
+
+Whole event replacement: (MUST right after event to be replaced)
+```
+DialogueVariant: Variant, Layer, Start, End, Style, Name, MarginL, MarginR, MarginV, Effect, Text
+```
+Parser should discard default event if Variant specified is selected.
+
+<Text, Style, ...> only: (MUST right after event to be changed)
+```
+DialogueTextVariant: Variant, Text
+DialogueStyleVariant: Variant, Style
+...
+```
+Parsing of variants of current event end when line does not start with:
+```
+Dialogue<...>Variant:
+```
+Parser should now replace elements of default event with elements specified in <...>Variant if Variant is selected.
+
+Advanced syntax (non-backward-compatible):
+```
+..., Could you come over here, <hr-Mr. >Nagoyama<hr+-san>?
+..., Could you come over here, Mr. Nagoyama?<hr=Nagoyama-san?>
+..., StyleDefault<hr=Style1><lo=Style2>, ...
+```
+Only one element variant will be selected when "=" is used.
+Later one should have higher precedence,
+for example above, lo will prevail if both hr and lo is defined. 
