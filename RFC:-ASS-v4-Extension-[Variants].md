@@ -53,13 +53,13 @@ Parser should use Name to match and replace elements accordingly.
 Each variant SHALL only have either whole event or <...>-only replacements for an event.
 Each variant SHALL only have one same type <...>-only replacement for an event.
 
-Whole event replacement: (MUST right after event to be replaced)
+##Whole event replacement: (MUST right after event to be replaced)
 ```
 DialogueVariant: Variant, Layer, Start, End, Style, Name, MarginL, MarginR, MarginV, Effect, Text
 ```
 Parser should discard default event if Variant specified is selected.
 
-<Text, Style, ...> only: (MUST right after event to be changed)
+##<Text, Style, ...> only: (MUST right after event to be changed)
 ```
 DialogueTextVariant: Variant, Text
 DialogueStyleVariant: Variant, Style
@@ -71,7 +71,7 @@ Dialogue<...>Variant:
 ```
 Parser should now replace elements of default event with elements specified in <...>Variant if Variant is selected.
 
-Advanced syntax (non-backward-compatible):
+##Advanced syntax (non-backward-compatible):
 ```
 ..., Could you come over here, <hr-Mr. >Nagoyama<hr+-san>?
 ..., Could you come over here, Mr. Nagoyama?<hr=Nagoyama-san?>
