@@ -61,6 +61,7 @@ Parser should discard default event if Variant specified is selected.
 
 ## <Text, Style, ...> only:
 MUST be inserted right after event to be changed
+
 Each variant SHALL only have one same type <...>-only replacement for an event.
 ```
 DialogueTextVariant: Variant, Text
