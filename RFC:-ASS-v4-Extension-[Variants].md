@@ -51,7 +51,6 @@ Parser should use Name to match and replace elements accordingly.
 
 # Event syntax
 Each variant SHALL only have either whole event or <...>-only replacements for an event.
-Each variant SHALL only have one same type <...>-only replacement for an event.
 
 ## Whole event replacement:
 MUST right after event to be replaced
@@ -62,6 +61,7 @@ Parser should discard default event if Variant specified is selected.
 
 ## <Text, Style, ...> only:
 MUST be inserted right after event to be changed
+Each variant SHALL only have one same type <...>-only replacement for an event.
 ```
 DialogueTextVariant: Variant, Text
 DialogueStyleVariant: Variant, Style
@@ -80,6 +80,8 @@ NOT backward compatible
 ..., Could you come over here, Mr. Nagoyama?<hr=Nagoyama-san?>
 ..., StyleDefault<hr=Style1><lo=Style2>, ...
 ```
-Only one element variant will be selected when "=" is used.
-Later one should have higher precedence,
-for example above, lo will prevail if both hr and lo is defined. 
+Only one element variant SHALL be selected when "=" is used.
+
+Later one SHALL have higher precedence.
+
+For example above, lo will prevail if both hr and lo is defined. 
