@@ -35,7 +35,22 @@ Variant: Item names,"Godrobe", "Omnisilk",lo/it,on
 ```
 As seen here, `<code>` may use path-style syntax. There are no limits on the length of variant codes, but keeping them short is likely convenient for content authors. Sub-variants must have a parent. Players should organize sub-variants into a tree-like menu. Using codes consistently allows the user to set defaults in their player. In this example, if the user has their player configured to disable "General localization" (`lo`), then when the file is loaded, Mahjong terms (`lo/mj`) will be disabled, but Item names (`lo/it`) will be enabled unless the user also has a `lo/it` preference set. These options must be adjustable both globally in the player configuration, and during playback per-file.
 # Replacement syntax
+## Whole file "Text in Event" replacement:
+```
+[Replacements]
+Replacement: Layers (optional), Start (optional), End (optional), Styles (optional), Original Text, New Text
+```
+Examples:
+```
+Replacement: ,,,,Fuck,Hugs (Replace all "Fuck" with "Hugs")
+Replacement: ,0:00:00.00,0:10:00.00,,Fuck,Hugs (Replace "Fuck" with "Hugs" during 0:00:00.00,0:10:00.00)
+Replacement: ,,,Default,Fuck,Hugs (Replace all "Fuck" in Default style with "Hugs")
+Replacement: ,,,-OPENING,Fuck,Hugs (Replace all "Fuck" with "Hugs" except those in OPENING style)
+Replacement: ,,,<-OPENING, -ENDING>,Fuck,Hugs (Replace all "Fuck" with "Hugs" except those in OPENING or ENDING style)
+```
+
 # Style syntax
+Each variant SHALL only have EITHER whole style OR <...>-only replacements for a style.
 ## Whole style replacement:
 ```
 StyleVariant: Variant, Name, Fontname, Fontsize, PrimaryColour, SecondaryColour, OutlineColour, BackColour, Bold, Italic, Underline, StrikeOut, ScaleX, ScaleY, Spacing, Angle, BorderStyle, Outline, Shadow, Alignment, MarginL, MarginR, MarginV, Encoding
@@ -50,7 +65,7 @@ StyleFontsizeVariant: Variant, Name, Fontsize
 Parser should use Name to match Style and replace elements in that Style if Variant specified is selected.
 
 # Event syntax
-Each variant SHALL only have either whole event or <...>-only replacements for an event.
+Each variant SHALL only have EITHER whole event OR <...>-only replacements for an event.
 
 ## Whole event replacement:
 MUST right after event to be replaced
