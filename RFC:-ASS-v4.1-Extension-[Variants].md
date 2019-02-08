@@ -64,6 +64,17 @@ StyleFontsizeVariant: Variant, Name, Fontsize
 ```
 Parser should use Name to match Style and replace elements in that Style if Variant specified is selected.
 
+## Advanced syntax:
+NOT backward compatible
+```
+Style: ..., FontDefault<hr=Font2><lo=Font2>, ...
+```
+Only one element variant SHALL be selected.
+
+Later one SHALL have higher precedence.
+
+For example above, lo prevails when both hr and lo is selected. 
+
 # Event syntax
 Each variant SHALL only have EITHER whole event OR <...>-only replacements for an event.
 
@@ -98,6 +109,6 @@ NOT backward compatible
 ```
 Only one element variant SHALL be selected when "=" is used.
 
-Later one SHALL have higher precedence.
+Later one SHALL have higher precedence. Non-text elements may only use "="
 
-For example above, lo will prevail if both hr and lo is selected. 
+For example above, lo prevails when both hr and lo is selected. 
