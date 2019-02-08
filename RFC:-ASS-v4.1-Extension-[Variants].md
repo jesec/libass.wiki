@@ -1,3 +1,12 @@
+RFC (Request For Comments)
+Type: Standards Track (ASS v4.1)
+Title: ASS v4.1 Extension [Variants]
+Author: * Jesse Chan <jc@linux.com>
+* Rodger Combs aka 11rcombs <rodger.combs@gmail.com>
+Status: Draft
+Start Date: 2019-02-08
+License: Public Domain (Copyright not applied)
+
 This feature allows authors to provide multiple versions of their subtitles within a single track, letting the user choose which format to use. Common uses include dis/enabling honorifics, localized names, puns, and in-universe terms, and TL notes. This feature also allows authors to use alternative styles (StyleVariant) or do whole file text replacements (Replacements) or whole event replacement (DialogueVariant) for different variants.
 
 This feature may be enabled in a limited fashion in a backward compatible way by inserting:
